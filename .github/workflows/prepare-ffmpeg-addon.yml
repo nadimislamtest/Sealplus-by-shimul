@@ -1,0 +1,36 @@
+name: Prepare optional FFmpeg arm64 add-on
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-ffmpeg:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Download official youtubedl-android FFmpeg AAR
+        run: |
+          curl -fL --retry 3 \
+            https://repo.maven.apache.org/maven2/io/github/junkfood02/youtubedl-android/ffmpeg/0.18.1/ffmpeg-0.18.1.aar \
+            -o ffmpeg.aar
+
+      - name: Extract arm64 FFmpeg runtime
+        run: |
+          unzip -l ffmpeg.aar | grep 'jni/arm64-v8a/libffmpeg.zip.so'
+          unzip -p ffmpeg.aar jni/arm64-v8a/libffmpeg.zip.so > ffmpeg-arm64-v0.18.1.zip
+          test -s ffmpeg-arm64-v0.18.1.zip
+          sha256sum ffmpeg-arm64-v0.18.1.zip
+          unzip -t ffmpeg-arm64-v0.18.1.zip
+
+      - name: Publish optional FFmpeg add-on
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="ffmpeg-addon-v0.18.1-arm64"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" \
+            --title "Downloader Plus FFmpeg Add-on (arm64)" \
+            --notes "Optional FFmpeg runtime extracted from the official youtubedl-android 0.18.1 arm64-v8a AAR. SHA-256: 4664a895283f9f31786be39b0c484c1f96631f02c7c7f9c70a4a4a2da324a092"
+          gh release upload "$TAG" ffmpeg-arm64-v0.18.1.zip --clobber
