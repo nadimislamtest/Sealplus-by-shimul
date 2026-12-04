@@ -258,7 +258,7 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
                                     else if (isInstallingFfmpeg) R.string.ffmpeg_support_downloading_desc
                                     else R.string.ffmpeg_support_missing_desc
                             ),
-                        icon = Icons.Outlined.VideoFile,
+                        icon = Icons.Outlined.Archive,
                         enabled = !ffmpegInstalled && !isInstallingFfmpeg,
                         leadingIcon = {
                             if (isInstallingFfmpeg) {
