@@ -50,7 +50,6 @@ import com.junkfood.seal.util.VIDEO_DIRECTORY
 import com.junkfood.seal.util.YT_DLP_VERSION
 import com.tencent.mmkv.MMKV
 import com.yausername.aria2c.Aria2c
-import com.yausername.ffmpeg.FFmpeg
 import com.yausername.youtubedl_android.YoutubeDL
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
@@ -141,7 +140,6 @@ class App : Application(), SingletonImageLoader.Factory {
         applicationScope.launch((Dispatchers.IO)) {
             try {
                 YoutubeDL.init(this@App)
-                FFmpeg.init(this@App)
                 Aria2c.init(this@App)
                 // Pre-build the Netscape cookie file so it exists before the first
                 // download. Wrapped in runCatching so a disk-full IOException here
