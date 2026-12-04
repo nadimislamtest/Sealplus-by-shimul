@@ -100,8 +100,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("githubPublish")
+            // Use the private publishing key when configured; otherwise sign CI builds
+            // with Android's standard debug key so the APK can be installed for testing.
+            signingConfig = if (keystorePropertiesFile.exists()) {
+                signingConfigs.getByName("githubPublish")
+            } else {
+                signingConfigs.getByName("debug")
             }
         }
         debug {
