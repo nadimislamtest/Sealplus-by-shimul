@@ -1,6 +1,10 @@
 name: Prepare optional FFmpeg arm64 add-on
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prepare-ffmpeg-addon.yml'
   workflow_dispatch:
 
 permissions:
