@@ -446,7 +446,7 @@ fun NavigationDrawerSheetContent(
                     selected = false,
                     modifier = Modifier.padding(vertical = 2.dp)
                 )
-drawer donate item                NavigationDrawerItem(
+                NavigationDrawerItem(
                     label = { Text(stringResource(R.string.about)) },
                     icon = { Icon(Icons.Rounded.Info, null, tint = ThemedIconColors.primary) },
                     onClick = {
