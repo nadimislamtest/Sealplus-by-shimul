@@ -17,6 +17,12 @@
     <string name="download_error_msg">Could not download file</string>
     <string name="download_start_msg">Download \"%1$s\"</string>
     <string name="fetch_info_error_msg">Could not fetch video info</string>
+    <string name="ffmpeg_support">FFmpeg support</string>
+    <string name="ffmpeg_support_missing_desc">Optional 36 MB component for merging and converting media. Tap to install.</string>
+    <string name="ffmpeg_support_installed_desc">Installed. Media merging and conversion are available.</string>
+    <string name="ffmpeg_support_downloading_desc">Downloading and installing FFmpeg…</string>
+    <string name="ffmpeg_support_installed_toast">FFmpeg support installed</string>
+    <string name="ffmpeg_support_failed_toast">Could not install FFmpeg. Check your internet connection and try again.</string>
     <string name="general_settings">General</string>
     <string name="language">Display language</string>
     <string name="language_settings">Set display language</string>
