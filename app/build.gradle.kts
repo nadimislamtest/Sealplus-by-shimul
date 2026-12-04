@@ -135,7 +135,10 @@ android {
 
     packaging {
         resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
-        jniLibs { useLegacyPackaging = true }
+        jniLibs {
+            useLegacyPackaging = true
+            excludes += "**/libffmpeg.zip.so"
+        }
     }
     androidResources { generateLocaleConfig = true }
 
@@ -177,6 +180,8 @@ dependencies {
     implementation(libs.okhttp)
 
     implementation(libs.bundles.youtubedlAndroid)
+    // Direct compile dependency for ZipUtils used by the optional FFmpeg installer.
+    implementation("io.github.junkfood02.youtubedl-android:common:0.18.1")
 
     implementation(libs.mmkv)
 
