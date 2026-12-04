@@ -90,6 +90,7 @@ import com.junkfood.seal.util.DEBUG
 import com.junkfood.seal.util.DISABLE_PREVIEW
 import com.junkfood.seal.util.DOWNLOAD_ARCHIVE
 import com.junkfood.seal.util.FileUtil.getArchiveFile
+import com.junkfood.seal.util.FFmpegSupport
 import com.junkfood.seal.util.NOTIFICATION
 import com.junkfood.seal.util.NotificationUtil
 import com.junkfood.seal.util.PLAYLIST
@@ -119,6 +120,8 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
     var showSponsorBlockDialog by remember { mutableStateOf(false) }
     var showYtdlpDialog by remember { mutableStateOf(false) }
     var isUpdating by remember { mutableStateOf(false) }
+    var ffmpegInstalled by remember { mutableStateOf(FFmpegSupport.isInstalled(context)) }
+    var isInstallingFfmpeg by remember { mutableStateOf(false) }
 
     val downloadSubtitle by SUBTITLE.booleanState
 
@@ -241,6 +244,46 @@ fun GeneralDownloadPreferences(onNavigateBack: () -> Unit, navigateToTemplate: (
                                     contentDescription = stringResource(id = R.string.open_settings),
                                     tint = MaterialTheme.colorScheme.primary,
                                 )
+                            }
+                        },
+                    )
+                }
+                item {
+                    PreferenceItem(
+                        title = stringResource(R.string.ffmpeg_support),
+                        description =
+                            stringResource(
+                                id =
+                                    if (ffmpegInstalled) R.string.ffmpeg_support_installed_desc
+                                    else if (isInstallingFfmpeg) R.string.ffmpeg_support_downloading_desc
+                                    else R.string.ffmpeg_support_missing_desc
+                            ),
+                        icon = Icons.Outlined.VideoFile,
+                        enabled = !ffmpegInstalled && !isInstallingFfmpeg,
+                        leadingIcon = {
+                            if (isInstallingFfmpeg) {
+                                CircularProgressIndicator(
+                                    modifier =
+                                        Modifier.padding(start = 8.dp, end = 16.dp).size(24.dp),
+                                    strokeWidth = 2.dp,
+                                )
+                            }
+                        },
+                        onClick = {
+                            if (!ffmpegInstalled && !isInstallingFfmpeg) {
+                                scope.launch {
+                                    isInstallingFfmpeg = true
+                                    runCatching { FFmpegSupport.install(context) }
+                                        .onSuccess {
+                                            ffmpegInstalled = true
+                                            context.makeToast(R.string.ffmpeg_support_installed_toast)
+                                        }
+                                        .onFailure { error ->
+                                            error.printStackTrace()
+                                            context.makeToast(R.string.ffmpeg_support_failed_toast)
+                                        }
+                                    isInstallingFfmpeg = false
+                                }
                             }
                         },
                     )
