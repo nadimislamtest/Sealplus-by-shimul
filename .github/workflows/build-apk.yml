@@ -36,7 +36,7 @@ jobs:
       - name: Build debug APKs
         run: |
           chmod +x ./gradlew
-          ./gradlew assembleGenericDebug --no-daemon --stacktrace
+          ./gradlew assembleGenericDebug -PnoSplits --no-daemon --stacktrace
 
       - name: Upload APK files
         uses: actions/upload-artifact@v4
